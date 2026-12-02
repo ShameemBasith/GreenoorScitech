@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35756926/README.md)
 # Greenoor Scitech Landing Page — entire project
 
 This project’s pages, files, and uploads as this browser tab had them at export.

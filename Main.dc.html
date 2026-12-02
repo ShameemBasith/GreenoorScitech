@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sell your used batteries to Greenoor Scitech</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F2A3A;background:#ffffff;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:96px}
+a{color:#2F7A0E}
+a:hover{color:#1F5A08}
+.skip{position:absolute;left:-9999px;top:8px;background:#ffffff;color:#0F2D52;padding:10px 14px;border-radius:8px;z-index:60;font-weight:700}
+.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7CC443;outline-offset:3px}
+
+/* buttons: lift, shine sweep, arrow slide */
+.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,35,66,.28)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+.btn svg{transition:transform .2s ease}
+.btn:hover svg{transform:translateX(4px)}
+.pulse{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,196,67,.55)}70%{box-shadow:0 0 0 16px rgba(124,196,67,0)}100%{box-shadow:0 0 0 0 rgba(124,196,67,0)}}
+.off{opacity:.55;pointer-events:none}
+
+/* hero motion */
+.dot{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.rot{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom;text-align:left}
+.rot-track{display:block;animation:rotword 11s cubic-bezier(.6,0,.2,1) infinite}
+.rot-track span{display:block;height:1.15em;line-height:1.15;color:#8FD05A}
+@keyframes rotword{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-20%)}50%,68%{transform:translateY(-40%)}75%,93%{transform:translateY(-60%)}100%{transform:translateY(-80%)}}
+.cell{animation:charge 4.4s ease-in-out infinite}
+@keyframes charge{0%,8%{opacity:.16}30%,78%{opacity:1}100%{opacity:.16}}
+.ring{transform-box:view-box;transform-origin:220px 200px;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:floaty 5.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.spark{animation:floaty 7s ease-in-out infinite,blink 3.4s ease-in-out infinite}
+
+/* ticker */
+.marquee{overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 36s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* tilt + pointer glow cards */
+.glow{position:relative;transition:transform .18s ease-out,box-shadow .25s ease;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(124,196,67,.24),transparent 62%)}
+.glow:hover::before{opacity:1}
+.glow:hover{box-shadow:0 20px 44px rgba(11,35,66,.22)}
+
+/* battery type tiles */
+.tile{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.tile:hover{transform:translateY(-4px);border-color:#2F7A0E;box-shadow:0 14px 28px rgba(15,45,82,.14)}
+.tile:active{transform:translateY(-1px) scale(.985)}
+.tile .ico{transition:transform .3s ease,background .2s ease}
+.tile:hover .ico{transform:scale(1.12) rotate(-6deg);background:#2F7A0E}
+.tile .tick{opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.tile.on{border-color:#2F7A0E;background:#EAF4E2;box-shadow:0 0 0 4px rgba(47,122,14,.22)}
+.tile.on .tick{opacity:1;transform:scale(1)}
+.tile.on .ico{background:#2F7A0E}
+
+/* steps */
+.step .badge{transition:transform .25s ease,background .2s ease}
+.step:hover .badge{background:#2F7A0E;transform:scale(1.1) rotate(-4deg)}
+
+/* battery progress meter in the form */
+.fill{transition:width .5s cubic-bezier(.3,.9,.3,1);position:relative;overflow:hidden}
+.fill::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 2.2s ease-in-out infinite}
+@keyframes sweep{to{left:130%}}
+
+/* faq */
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details .chev{transition:transform .25s ease}
+details[open] .chev{transform:rotate(180deg)}
+details{transition:box-shadow .2s ease}
+details:hover{box-shadow:0 8px 22px rgba(15,45,82,.1)}
+
+/* scroll reveal (progressive: content stays visible without support) */
+@supports (animation-timeline: view()){
+.reveal{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 32%}
+@keyframes reveal{from{opacity:.2;transform:translateY(30px)}to{opacity:1;transform:none}}
+}
+
+/* mobile bar */
+.mbar{display:none}
+@media (max-width:720px){
+.mbar{display:flex}
+.pad-bottom{padding-bottom:96px !important}
+}
+
+@media (prefers-reduced-motion: reduce){
+html{scroll-behavior:auto}
+*{animation:none !important;transition:none !important}
+.glow{transform:none !important}
+.marquee{overflow-x:auto}
+.marquee-track{width:auto;flex-wrap:wrap}
+.dup{display:none !important}
+}
+</style>
+</helmet>
+
+<div id="top" style="width: 100%; background: #ffffff">
+<a class="skip" href="#quote">Skip to the quote form</a>
+
+<header style="position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #DCE3EC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 10px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; box-sizing: border-box">
+<a href="#top" aria-label="Greenoor Scitech Private Limited, back to top" style="display: block"><img src="./assets/8a2e3be84fc7502dfbb2eeb475169080.png" alt="Greenoor Scitech Private Limited" style="height: 54px; width: auto; display: block"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px">
+<a href="#how" style="color: #0F2D52; font-weight: 600; font-size: 15px; text-decoration: none; padding: 13px 2px">How it works</a>
+<a href="#why" style="color: #0F2D52; font-weight: 600; font-size: 15px; text-decoration: none; padding: 13px 2px">Why Greenoor</a>
+<a href="#faq" style="color: #0F2D52; font-weight: 600; font-size: 15px; text-decoration: none; padding: 13px 2px">FAQ</a>
+<a href="tel:+916382647839" style="color: #0F2D52; font-weight: 700; font-size: 15px; text-decoration: none; padding: 13px 2px">+91 63826 47839</a>
+<a class="btn" href="#quote" style="background: #2F7A0E; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; padding: 12px 22px; border-radius: 10px">Get a quote</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<section aria-labelledby="hero-title" style="position: relative; overflow: hidden; color: #ffffff; background: radial-gradient(900px 520px at 88% 18%, rgba(124,196,67,0.22), transparent 62%), radial-gradient(700px 420px at 5% 100%, rgba(58,110,168,0.35), transparent 60%), #0F2D52">
+<span class="spark" aria-hidden="true" style="position: absolute; top: 14%; left: 6%; width: 8px; height: 8px; border-radius: 999px; background: #8FD05A; opacity: 0.6"></span>
+<span class="spark" aria-hidden="true" style="position: absolute; top: 62%; left: 44%; width: 6px; height: 6px; border-radius: 999px; background: #8FD05A; opacity: 0.5; animation-delay: 1.2s"></span>
+<span class="spark" aria-hidden="true" style="position: absolute; top: 20%; left: 52%; width: 10px; height: 10px; border-radius: 999px; background: #3A6EA8; opacity: 0.7; animation-delay: 2.1s"></span>
+<span class="spark" aria-hidden="true" style="position: absolute; top: 82%; left: 12%; width: 7px; height: 7px; border-radius: 999px; background: #3A6EA8; opacity: 0.7; animation-delay: 0.6s"></span>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 40px) 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; box-sizing: border-box">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; background: rgba(143,208,90,0.14); border: 1px solid rgba(143,208,90,0.45); color: #8FD05A; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px"><span class="dot" style="width: 8px; height: 8px; border-radius: 999px; background: #7CC443; display: block"></span>We buy used batteries</p>
+<h1 id="hero-title" aria-label="Sell your old batteries to Greenoor" style="margin: 22px 0 0; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em"><span aria-hidden="true">Sell your old <span class="rot"><span class="rot-track"><span>EV</span><span>e-bike</span><span>solar</span><span>laptop</span><span>EV</span></span></span> batteries to Greenoor.</span></h1>
+<p style="margin: 24px 0 0; max-width: 580px; color: #C9D6E6; font-size: 19px; line-height: 1.6">We buy used lithium-ion batteries from EVs, e-bikes, solar systems and gadgets. Tell us what you have, get a quote, and we recycle them responsibly.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px">
+<a class="btn pulse" href="#quote" style="display: inline-flex; align-items: center; gap: 10px; background: #7CC443; color: #0B1F3A; font-weight: 800; font-size: 17px; text-decoration: none; padding: 17px 30px; border-radius: 12px">Get my quote<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
+<a class="btn" href="tel:+916382647839" style="display: inline-flex; align-items: center; gap: 10px; border: 2px solid #8FA6C4; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>Call +91 63826 47839</a>
+</div>
+<ul style="margin: 30px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px">
+<li style="display: flex; align-items: center; gap: 8px; color: #DCE6F2; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FD05A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>No-obligation quote</li>
+<li style="display: flex; align-items: center; gap: 8px; color: #DCE6F2; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FD05A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Responsibly recycled</li>
+<li style="display: flex; align-items: center; gap: 8px; color: #DCE6F2; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FD05A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>MeitY GENESIS and CIIC backed</li>
+</ul>
+</div>
+<div class="glow" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="flex: 1 1 340px; min-width: 0; max-width: 460px; margin: 0 auto; border-radius: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(143,208,90,0.28); padding: 10px; box-sizing: border-box">
+<svg viewBox="0 0 440 400" width="100%" style="height: auto; display: block" aria-hidden="true">
+<g class="ring">
+<circle cx="220" cy="200" r="176" fill="none" stroke="#2A5A94" stroke-width="2" stroke-dasharray="3 12"></circle>
+<circle cx="220" cy="24" r="9" fill="#8FD05A"></circle>
+<circle cx="396" cy="200" r="6" fill="#7CC443"></circle>
+<circle cx="96" cy="324" r="7" fill="#3A6EA8"></circle>
+</g>
+<rect x="84" y="136" width="256" height="128" rx="20" fill="#143A66" stroke="#8FD05A" stroke-width="4"></rect>
+<rect x="340" y="172" width="22" height="56" rx="7" fill="#8FD05A"></rect>
+<rect class="cell" x="102" y="154" width="52" height="92" rx="9" fill="#7CC443"></rect>
+<rect class="cell" x="162" y="154" width="52" height="92" rx="9" fill="#7CC443" style="animation-delay: 0.45s"></rect>
+<rect class="cell" x="222" y="154" width="52" height="92" rx="9" fill="#7CC443" style="animation-delay: 0.9s"></rect>
+<rect class="cell" x="282" y="154" width="40" height="92" rx="9" fill="#7CC443" style="animation-delay: 1.35s"></rect>
+<path d="M226 166 202 206h22l-10 30 34-46h-22l10-24z" fill="#ffffff"></path>
+<g class="float">
+<rect x="22" y="54" width="104" height="38" rx="19" fill="#ffffff"></rect>
+<circle cx="42" cy="73" r="6" fill="#7CC443"></circle>
+<text x="56" y="79" fill="#0F2D52" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Sell</text>
+</g>
+<g class="float" style="animation-delay: 1.4s">
+<rect x="292" y="306" width="124" height="38" rx="19" fill="#ffffff"></rect>
+<circle cx="312" cy="325" r="6" fill="#7CC443"></circle>
+<text x="326" y="331" fill="#0F2D52" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Recycle</text>
+</g>
+<g class="float" style="animation-delay: 2.6s">
+<rect x="30" y="314" width="108" height="38" rx="19" fill="#ffffff"></rect>
+<circle cx="50" cy="333" r="6" fill="#7CC443"></circle>
+<text x="64" y="339" fill="#0F2D52" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Reuse</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<section aria-label="Batteries we buy" class="marquee" style="background: #0B2342; border-top: 1px solid #1F4A7C; border-bottom: 1px solid #1F4A7C">
+<div class="marquee-track" style="padding: 16px 0">
+<ul style="margin: 0; padding: 0 0 0 36px; list-style: none; display: flex; flex: none; gap: 36px; align-items: center; white-space: nowrap; color: #DCE6F2; font-size: 15px; font-weight: 700"><li>EV batteries</li><li style="color: #7CC443" aria-hidden="true">●</li><li>E-rickshaw packs</li><li style="color: #7CC443" aria-hidden="true">●</li><li>E-bike and scooter batteries</li><li style="color: #7CC443" aria-hidden="true">●</li><li>Solar storage batteries</li><li style="color: #7CC443" aria-hidden="true">●</li><li>Lithium inverter batteries</li><li style="color: #7CC443" aria-hidden="true">●</li><li>Laptop batteries</li><li style="color: #7CC443" aria-hidden="true">●</li><li>Power banks</li><li style="color: #7CC443" aria-hidden="true">●</li><li>LFP cells</li><li style="color: #7CC443" aria-hidden="true">●</li></ul>
+<ul class="dup" aria-hidden="true" style="margin: 0; padding: 0 0 0 36px; list-style: none; display: flex; flex: none; gap: 36px; align-items: center; white-space: nowrap; color: #DCE6F2; font-size: 15px; font-weight: 700"><li>EV batteries</li><li style="color: #7CC443">●</li><li>E-rickshaw packs</li><li style="color: #7CC443">●</li><li>E-bike and scooter batteries</li><li style="color: #7CC443">●</li><li>Solar storage batteries</li><li style="color: #7CC443">●</li><li>Lithium inverter batteries</li><li style="color: #7CC443">●</li><li>Laptop batteries</li><li style="color: #7CC443">●</li><li>Power banks</li><li style="color: #7CC443">●</li><li>LFP cells</li><li style="color: #7CC443">●</li></ul>
+</div>
+</section>
+
+<section id="quote" aria-labelledby="quote-title" style="background: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 40px); box-sizing: border-box">
+<div class="reveal">
+<p style="margin: 0; color: #2F7A0E; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Sell your batteries</p>
+<h2 id="quote-title" style="margin: 10px 0 0; max-width: 760px; color: #0F2D52; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Get a quote in two steps</h2>
+<p style="margin: 16px 0 0; max-width: 640px; color: #4A5A70; font-size: 18px; line-height: 1.6">Individuals, workshops, dealers and fleets are all welcome. Tell us what you have and roughly how many.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px; margin-top: 44px">
+
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0 0 18px; color: #0F2D52; font-size: 20px; font-weight: 800"><span style="display: inline-flex; width: 30px; height: 30px; border-radius: 999px; background: #0F2D52; color: #ffffff; align-items: center; justify-content: center; font-size: 15px; margin-right: 10px">1</span>What are you selling?</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px">
+
+<button type="button" class="tile {{ tileCls.ev }}" aria-pressed="{{ tileOn.ev }}" onClick="{{ pickEv }}" style="text-align: left; font-family: inherit; background: #F3F6FA; border: 2px solid #DCE3EC; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; position: relative; width: 100%; box-sizing: border-box; color: #1F2A3A">
+<span class="ico" style="flex: none; width: 50px; height: 50px; border-radius: 14px; background: #0F2D52; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg></span>
+<span style="display: block; padding-right: 22px"><span style="display: block; font-weight: 800; font-size: 17px; color: #0F2D52">EV &amp; e-rickshaw packs</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A5A70">Packs and modules from electric vehicles</span></span>
+<span class="tick" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: #2F7A0E; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button>
+
+<button type="button" class="tile {{ tileCls.ebike }}" aria-pressed="{{ tileOn.ebike }}" onClick="{{ pickEbike }}" style="text-align: left; font-family: inherit; background: #F3F6FA; border: 2px solid #DCE3EC; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; position: relative; width: 100%; box-sizing: border-box; color: #1F2A3A">
+<span class="ico" style="flex: none; width: 50px; height: 50px; border-radius: 14px; background: #0F2D52; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg></span>
+<span style="display: block; padding-right: 22px"><span style="display: block; font-weight: 800; font-size: 17px; color: #0F2D52">E-bike &amp; scooter</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A5A70">Two-wheeler and e-cycle batteries</span></span>
+<span class="tick" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: #2F7A0E; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button>
+
+<button type="button" class="tile {{ tileCls.solar }}" aria-pressed="{{ tileOn.solar }}" onClick="{{ pickSolar }}" style="text-align: left; font-family: inherit; background: #F3F6FA; border: 2px solid #DCE3EC; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; position: relative; width: 100%; box-sizing: border-box; color: #1F2A3A">
+<span class="ico" style="flex: none; width: 50px; height: 50px; border-radius: 14px; background: #0F2D52; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span>
+<span style="display: block; padding-right: 22px"><span style="display: block; font-weight: 800; font-size: 17px; color: #0F2D52">Solar &amp; inverter storage</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A5A70">Home and commercial lithium storage</span></span>
+<span class="tick" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: #2F7A0E; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button>
+
+<button type="button" class="tile {{ tileCls.gadget }}" aria-pressed="{{ tileOn.gadget }}" onClick="{{ pickGadget }}" style="text-align: left; font-family: inherit; background: #F3F6FA; border: 2px solid #DCE3EC; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; position: relative; width: 100%; box-sizing: border-box; color: #1F2A3A">
+<span class="ico" style="flex: none; width: 50px; height: 50px; border-radius: 14px; background: #0F2D52; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg></span>
+<span style="display: block; padding-right: 22px"><span style="display: block; font-weight: 800; font-size: 17px; color: #0F2D52">Laptop, phone &amp; power banks</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A5A70">Small batteries, sold as a lot</span></span>
+<span class="tick" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: #2F7A0E; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button>
+
+<button type="button" class="tile {{ tileCls.industrial }}" aria-pressed="{{ tileOn.industrial }}" onClick="{{ pickIndustrial }}" style="text-align: left; font-family: inherit; background: #F3F6FA; border: 2px solid #DCE3EC; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; position: relative; width: 100%; box-sizing: border-box; color: #1F2A3A">
+<span class="ico" style="flex: none; width: 50px; height: 50px; border-radius: 14px; background: #0F2D52; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1M12 18h1M7 18h1"></path></svg></span>
+<span style="display: block; padding-right: 22px"><span style="display: block; font-weight: 800; font-size: 17px; color: #0F2D52">Factory &amp; industrial packs</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A5A70">Forklift, UPS and telecom packs</span></span>
+<span class="tick" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: #2F7A0E; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button>
+
+<button type="button" class="tile {{ tileCls.other }}" aria-pressed="{{ tileOn.other }}" onClick="{{ pickOther }}" style="text-align: left; font-family: inherit; background: #F3F6FA; border: 2px solid #DCE3EC; border-radius: 18px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; position: relative; width: 100%; box-sizing: border-box; color: #1F2A3A">
+<span class="ico" style="flex: none; width: 50px; height: 50px; border-radius: 14px; background: #0F2D52; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"></path></svg></span>
+<span style="display: block; padding-right: 22px"><span style="display: block; font-weight: 800; font-size: 17px; color: #0F2D52">Not sure / mixed lot</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A5A70">Tell us what you have and we will help</span></span>
+<span class="tick" aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: #2F7A0E; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button>
+
+</div>
+</div>
+
+<div id="quote-form" style="flex: 1 1 400px; min-width: 0; background: #F3F6FA; border: 1px solid #DCE3EC; border-radius: 22px; padding: 28px clamp(20px, 3vw, 32px); box-sizing: border-box">
+<h3 style="margin: 0; color: #0F2D52; font-size: 20px; font-weight: 800"><span style="display: inline-flex; width: 30px; height: 30px; border-radius: 999px; background: #0F2D52; color: #ffffff; align-items: center; justify-content: center; font-size: 15px; margin-right: 10px">2</span>Your details</h3>
+<div style="margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px"><span style="color: #0F2D52; font-size: 14px; font-weight: 800">Your quote request</span><span style="color: #4A5A70; font-size: 14px; font-weight: 700">{{ pctText }} charged</span></div>
+<div role="progressbar" aria-label="Quote request progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" style="display: flex; align-items: center; gap: 4px">
+<div style="flex: 1; height: 22px; border-radius: 8px; background: #E3EAF3; border: 2px solid #0F2D52; padding: 2px; box-sizing: border-box"><div class="fill" style="height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2F7A0E, #7CC443); width: {{ fillW }}"></div></div>
+<div style="width: 6px; height: 12px; border-radius: 0 3px 3px 0; background: #0F2D52"></div>
+</div>
+<p style="margin: 8px 0 0; color: #4A5A70; font-size: 14px">{{ meterMsg }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 22px">
+<div><label for="f-name" style="display: block; margin-bottom: 6px; color: #1F2A3A; font-size: 14px; font-weight: 700">Name *</label><input id="f-name" type="text" autocomplete="name" onInput="{{ onName }}" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #7A8CA5; border-radius: 10px; font-family: inherit; font-size: 16px; color: #1F2A3A; background: #ffffff"></div>
+<div><label for="f-phone" style="display: block; margin-bottom: 6px; color: #1F2A3A; font-size: 14px; font-weight: 700">Phone number *</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" onInput="{{ onPhone }}" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #7A8CA5; border-radius: 10px; font-family: inherit; font-size: 16px; color: #1F2A3A; background: #ffffff"></div>
+<div><label for="f-city" style="display: block; margin-bottom: 6px; color: #1F2A3A; font-size: 14px; font-weight: 700">City</label><input id="f-city" type="text" autocomplete="address-level2" onInput="{{ onCity }}" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #7A8CA5; border-radius: 10px; font-family: inherit; font-size: 16px; color: #1F2A3A; background: #ffffff"></div>
+<div><label for="f-kind" style="display: block; margin-bottom: 6px; color: #1F2A3A; font-size: 14px; font-weight: 700">Battery type</label><select id="f-kind" value="{{ kindVal }}" onChange="{{ onKind }}" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #7A8CA5; border-radius: 10px; font-family: inherit; font-size: 16px; color: #1F2A3A; background: #ffffff"><option value="">Select battery type</option><option value="EV &amp; e-rickshaw packs">EV &amp; e-rickshaw packs</option><option value="E-bike &amp; scooter batteries">E-bike &amp; scooter batteries</option><option value="Solar &amp; inverter storage">Solar &amp; inverter storage</option><option value="Laptop, phone &amp; power banks">Laptop, phone &amp; power banks</option><option value="Factory &amp; industrial packs">Factory &amp; industrial packs</option><option value="Not sure / mixed lot">Not sure / mixed lot</option></select></div>
+<div><label for="f-qty" style="display: block; margin-bottom: 6px; color: #1F2A3A; font-size: 14px; font-weight: 700">Roughly how many?</label><select id="f-qty" value="{{ qtyVal }}" onChange="{{ onQty }}" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border: 1px solid #7A8CA5; border-radius: 10px; font-family: inherit; font-size: 16px; color: #1F2A3A; background: #ffffff"><option value="">Select quantity</option><option value="1 to 5 batteries">1 to 5 batteries</option><option value="6 to 20 batteries">6 to 20 batteries</option><option value="21 to 100 batteries">21 to 100 batteries</option><option value="More than 100 batteries">More than 100 batteries</option><option value="Not sure">Not sure</option></select></div>
+<div><label for="f-msg" style="display: block; margin-bottom: 6px; color: #1F2A3A; font-size: 14px; font-weight: 700">Anything else? Condition, brand, age</label><textarea id="f-msg" rows="3" onInput="{{ onMsg }}" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #7A8CA5; border-radius: 10px; font-family: inherit; font-size: 16px; color: #1F2A3A; background: #ffffff; resize: vertical"></textarea></div>
+<label for="f-consent" style="display: flex; gap: 12px; align-items: flex-start; color: #1F2A3A; font-size: 14px; line-height: 1.5; cursor: pointer"><input id="f-consent" type="checkbox" checked="{{ consent }}" onChange="{{ onConsent }}" style="flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #2F7A0E"><span>I agree that Greenoor Scitech may contact me about this quote. *</span></label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a id="send-link" class="btn {{ sendCls }}" href="{{ mailtoHref }}" aria-disabled="{{ sendAria }}" style="display: inline-flex; align-items: center; gap: 10px; background: #2F7A0E; color: #ffffff; font-weight: 800; font-size: 16px; text-decoration: none; padding: 16px 26px; border-radius: 12px">Request my quote<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
+<a class="btn" href="{{ whatsappHref }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; border: 2px solid #2F7A0E; color: #1F5A08; font-weight: 800; font-size: 16px; text-decoration: none; padding: 14px 22px; border-radius: 12px; background: #ffffff">WhatsApp us</a>
+</div>
+<p style="margin: 0; color: #4A5A70; font-size: 14px; line-height: 1.5">{{ helpMsg }}</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="how" aria-labelledby="how-title" style="background: #F3F6FA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 40px); box-sizing: border-box">
+<div class="reveal">
+<p style="margin: 0; color: #2F7A0E; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">How selling works</p>
+<h2 id="how-title" style="margin: 10px 0 0; max-width: 760px; color: #0F2D52; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">From old battery to payment in four steps</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 44px">
+<div class="step glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 20px; padding: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span class="badge" style="width: 46px; height: 46px; border-radius: 999px; background: #0F2D52; color: #ffffff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center">1</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg></div>
+<h3 style="margin: 22px 0 0; color: #0F2D52; font-size: 20px; font-weight: 800">Tell us what you have</h3>
+<p style="margin: 10px 0 0; color: #4A5A70; font-size: 16px; line-height: 1.55">Pick the battery type, say roughly how many, and add your city.</p>
+</div>
+<div class="step glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 20px; padding: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span class="badge" style="width: 46px; height: 46px; border-radius: 999px; background: #0F2D52; color: #ffffff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center">2</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r=".5" fill="#2F7A0E"></circle></svg></div>
+<h3 style="margin: 22px 0 0; color: #0F2D52; font-size: 20px; font-weight: 800">Get your quote</h3>
+<p style="margin: 10px 0 0; color: #4A5A70; font-size: 16px; line-height: 1.55">We review your details and send you a price. You are under no obligation to accept.</p>
+</div>
+<div class="step glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 20px; padding: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span class="badge" style="width: 46px; height: 46px; border-radius: 999px; background: #0F2D52; color: #ffffff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center">3</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></div>
+<h3 style="margin: 22px 0 0; color: #0F2D52; font-size: 20px; font-weight: 800">Hand them over</h3>
+<p style="margin: 10px 0 0; color: #4A5A70; font-size: 16px; line-height: 1.55">Once you accept, we agree collection or drop-off with you.</p>
+</div>
+<div class="step glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 20px; padding: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span class="badge" style="width: 46px; height: 46px; border-radius: 999px; background: #0F2D52; color: #ffffff; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center">4</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></div>
+<h3 style="margin: 22px 0 0; color: #0F2D52; font-size: 20px; font-weight: 800">Get paid</h3>
+<p style="margin: 10px 0 0; color: #4A5A70; font-size: 16px; line-height: 1.55">You receive the agreed payment for your batteries.</p>
+</div>
+</div>
+<div style="margin-top: 36px; text-align: center"><a class="btn" href="#quote" style="display: inline-flex; align-items: center; gap: 10px; background: #2F7A0E; color: #ffffff; font-weight: 800; font-size: 17px; text-decoration: none; padding: 16px 30px; border-radius: 12px">Start with step 1<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a></div>
+</div>
+</section>
+
+<section id="why" aria-labelledby="why-title" style="background: #0F2D52; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 40px); box-sizing: border-box">
+<div class="reveal">
+<p style="margin: 0; color: #8FD05A; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Why Greenoor</p>
+<h2 id="why-title" style="margin: 10px 0 0; max-width: 760px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Sell where your batteries become new batteries</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 44px">
+<div class="glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #143A66; border: 1px solid #1F4A7C; border-radius: 20px; padding: 28px"><span style="width: 52px; height: 52px; border-radius: 14px; background: rgba(143,208,90,0.16); color: #8FD05A; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><h3 style="margin: 22px 0 0; font-size: 20px; font-weight: 800">Know the price first</h3><p style="margin: 10px 0 0; color: #C9D6E6; font-size: 16px; line-height: 1.55">You get a quote before you commit to anything.</p></div>
+<div class="glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #143A66; border: 1px solid #1F4A7C; border-radius: 20px; padding: 28px"><span style="width: 52px; height: 52px; border-radius: 14px; background: rgba(143,208,90,0.16); color: #8FD05A; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span><h3 style="margin: 22px 0 0; font-size: 20px; font-weight: 800">Recycled, not dumped</h3><p style="margin: 10px 0 0; color: #C9D6E6; font-size: 16px; line-height: 1.55">Used batteries are recycled to recover material, so they stay out of landfill.</p></div>
+<div class="glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #143A66; border: 1px solid #1F4A7C; border-radius: 20px; padding: 28px"><span style="width: 52px; height: 52px; border-radius: 14px; background: rgba(143,208,90,0.16); color: #8FD05A; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5"></path><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"></path><path d="M22 14v-4"></path><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"></path></svg></span><h3 style="margin: 22px 0 0; font-size: 20px; font-weight: 800">Back into new batteries</h3><p style="margin: 10px 0 0; color: #C9D6E6; font-size: 16px; line-height: 1.55">Our direct recycling regenerates LFP cathode material, ready for new cells.</p></div>
+<div class="glow reveal" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltEnd }}" style="background: #143A66; border: 1px solid #1F4A7C; border-radius: 20px; padding: 28px"><span style="width: 52px; height: 52px; border-radius: 14px; background: rgba(143,208,90,0.16); color: #8FD05A; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3 style="margin: 22px 0 0; font-size: 20px; font-weight: 800">A backed, registered startup</h3><p style="margin: 10px 0 0; color: #C9D6E6; font-size: 16px; line-height: 1.55">DPIIT recognised, MSME Udyam registered, supported by MeitY GENESIS and incubated at CIIC, Chennai.</p></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="team-title" style="background: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px clamp(20px, 4vw, 40px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px 64px">
+<div class="reveal" style="flex: 1 1 320px; min-width: 0; max-width: 460px">
+<p style="margin: 0; color: #2F7A0E; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Who you are selling to</p>
+<h2 id="team-title" style="margin: 10px 0 0; color: #0F2D52; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 800">Founder-run, and easy to reach</h2>
+<p style="margin: 14px 0 0; color: #4A5A70; font-size: 17px; line-height: 1.6">You deal with the people who run Greenoor Scitech. Call or message us with any question before you sell.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px">
+<figure style="margin: 0; width: 170px; text-align: center"><img src="./assets/393edb7ec7e0a9d6bcabea9e8fa07eac.jpg" alt="Portrait of Hena Tabassum" style="width: 150px; height: 150px; object-fit: cover; object-position: top; border-radius: 999px; display: block; margin: 0 auto; background: #E3EAF3; border: 4px solid #EAF4E2"><figcaption style="margin-top: 14px"><p style="margin: 0; color: #0F2D52; font-size: 17px; font-weight: 800">Hena Tabassum</p><p style="margin: 2px 0 0; color: #4A5A70; font-size: 14px">Founder and Director</p></figcaption></figure>
+<figure style="margin: 0; width: 170px; text-align: center"><img src="./assets/78bbce8fe9c88477d79a266e68fb111d.jpg" alt="Portrait of Noor Aman Ahrar Mundari" style="width: 150px; height: 150px; object-fit: cover; object-position: top; border-radius: 999px; display: block; margin: 0 auto; background: #E3EAF3; border: 4px solid #EAF4E2"><figcaption style="margin-top: 14px"><p style="margin: 0; color: #0F2D52; font-size: 17px; font-weight: 800">Noor Aman Ahrar Mundari</p><p style="margin: 2px 0 0; color: #4A5A70; font-size: 14px">Founder and Director</p></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title" style="background: #F3F6FA">
+<div style="max-width: 860px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 40px); box-sizing: border-box">
+<h2 id="faq-title" class="reveal" style="margin: 0; color: #0F2D52; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; font-weight: 800; text-align: center">Questions before you sell</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 40px">
+<details style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 14px; padding: 4px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; color: #0F2D52; font-size: 17px; font-weight: 700">Which batteries can I sell?<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></summary><p style="margin: 0 0 18px; color: #4A5A70; font-size: 16px; line-height: 1.6">We are interested in used lithium-ion batteries: EV and e-rickshaw packs, e-bike and scooter batteries, solar and inverter storage, power banks and laptop batteries. Pick the closest match in the form, or choose Not sure, and we will confirm.</p></details>
+<details style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 14px; padding: 4px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; color: #0F2D52; font-size: 17px; font-weight: 700">How do I find out what my batteries are worth?<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></summary><p style="margin: 0 0 18px; color: #4A5A70; font-size: 16px; line-height: 1.6">Send us the battery type, roughly how many you have and your city. We review it and send you a quote. You do not have to accept it.</p></details>
+<details style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 14px; padding: 4px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; color: #0F2D52; font-size: 17px; font-weight: 700">How do the batteries get to you?<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></summary><p style="margin: 0 0 18px; color: #4A5A70; font-size: 16px; line-height: 1.6">Once you accept the quote, we agree collection or drop-off with you.</p></details>
+<details style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 14px; padding: 4px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; color: #0F2D52; font-size: 17px; font-weight: 700">Can I sell damaged or swollen batteries?<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></summary><p style="margin: 0 0 18px; color: #4A5A70; font-size: 16px; line-height: 1.6">Tell us about the condition in the message box. Damaged batteries need careful handling, so we will confirm how to store and move them before anything is collected.</p></details>
+<details style="background: #ffffff; border: 1px solid #DCE3EC; border-radius: 14px; padding: 4px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; color: #0F2D52; font-size: 17px; font-weight: 700">What happens to my batteries?<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7A0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></summary><p style="margin: 0 0 18px; color: #4A5A70; font-size: 16px; line-height: 1.6">They are recycled, not dumped. Using direct recycling, Greenoor separates the cathode material and regenerates it so it can go back into new batteries.</p></details>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="cta-title" style="background: radial-gradient(800px 360px at 50% 0%, rgba(124,196,67,0.2), transparent 65%), #0B2342; color: #ffffff">
+<div style="max-width: 900px; margin: 0 auto; padding: 84px clamp(20px, 4vw, 40px); box-sizing: border-box; text-align: center">
+<h2 id="cta-title" class="reveal" style="margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Old batteries gathering dust?</h2>
+<p style="margin: 16px auto 0; max-width: 560px; color: #C9D6E6; font-size: 18px; line-height: 1.6">Tell us what you have and we will send you a quote.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px">
+<a class="btn pulse" href="#quote" style="display: inline-flex; align-items: center; gap: 10px; background: #7CC443; color: #0B1F3A; font-weight: 800; font-size: 17px; text-decoration: none; padding: 17px 32px; border-radius: 12px">Get my quote<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></a>
+<a class="btn" href="tel:+916382647839" style="display: inline-flex; align-items: center; border: 2px solid #8FA6C4; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none; padding: 15px 26px; border-radius: 12px">Call +91 63826 47839</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="pad-bottom" style="background: #081A33; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 320px; min-width: 0">
+<p style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.02em">GREENOOR SCITECH</p>
+<p style="margin: 2px 0 0; color: #B9C7DA; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase">Private Limited</p>
+<p style="margin: 18px 0 0; max-width: 420px; color: #B9C7DA; font-size: 15px; line-height: 1.6">Sustainable e-waste and battery solutions, and green energy.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; color: #DCE6F2; font-size: 15px; line-height: 1.7">
+<p style="margin: 0">Greenoor Scitech Private Limited<br>9C, 9th Floor, New Staff Quarters<br>B.S.A. Crescent Institute of Science and Technology<br>Vandalur, Chennai 600048</p>
+<p style="margin: 14px 0 0"><a href="tel:+916382647839" style="color: #ffffff; font-weight: 700; text-decoration: none">+91 63826 47839</a><br><a href="mailto:greenoorscitech@gmail.com" style="color: #ffffff; font-weight: 700; text-decoration: none; overflow-wrap: anywhere">greenoorscitech@gmail.com</a></p>
+</div>
+</div>
+<p style="margin: 36px 0 0; padding-top: 24px; border-top: 1px solid #2B4A70; color: #B9C7DA; font-size: 14px; line-height: 1.6">© 2026 Greenoor Scitech Private Limited. DPIIT recognised and MSME Udyam registered startup, supported by MeitY under the GENESIS scheme and incubated at CIIC, Chennai.</p>
+</div>
+</footer>
+
+<div class="mbar" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 10px; padding: 10px 12px; background: #0B2342; border-top: 1px solid #1F4A7C; box-sizing: border-box">
+<a href="tel:+916382647839" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 2px solid #8FA6C4; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none; border-radius: 12px">Call</a>
+<a href="#quote" style="flex: 2; display: flex; align-items: center; justify-content: center; min-height: 48px; background: #7CC443; color: #0B1F3A; font-weight: 800; font-size: 16px; text-decoration: none; border-radius: 12px">Get my quote</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { name: '', phone: '', city: '', kind: '', qty: '', msg: '', consent: false };
+}
+choose(label) {
+this.setState({ kind: label });
+setTimeout(() => {
+const el = document.getElementById('quote-form');
+if (!el || !el.scrollIntoView) return;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+}, 350);
+}
+renderVals() {
+const s = this.state;
+const kinds = {
+ev: 'EV & e-rickshaw packs',
+ebike: 'E-bike & scooter batteries',
+solar: 'Solar & inverter storage',
+gadget: 'Laptop, phone & power banks',
+industrial: 'Factory & industrial packs',
+other: 'Not sure / mixed lot'
+};
+const tileOn = {};
+const tileCls = {};
+Object.keys(kinds).forEach((k) => {
+const on = s.kind === kinds[k];
+tileOn[k] = on;
+tileCls[k] = on ? 'on' : '';
+});
+const filled = [s.name.trim(), s.phone.trim(), s.city.trim(), s.kind, s.qty, s.consent].filter(Boolean).length;
+const pct = Math.round((filled / 6) * 100);
+const can = !!(s.name.trim() && s.phone.trim() && s.consent);
+const lines = [
+'Name: ' + s.name,
+'Phone: ' + s.phone,
+'City: ' + s.city,
+'Battery type: ' + s.kind,
+'Quantity: ' + s.qty,
+'Notes: ' + s.msg
+].join('\n');
+const subject = 'Battery quote request' + (s.kind ? ': ' + s.kind : '');
+const wa = 'Hi Greenoor, I would like to sell my used batteries.\n' + lines;
+let meterMsg = 'Just getting started. Pick a battery type to begin.';
+if (pct >= 100) meterMsg = 'Fully charged. Send it!';
+else if (pct >= 67) meterMsg = 'Nearly there.';
+else if (pct >= 34) meterMsg = 'Charging up.';
+return {
+tileOn, tileCls,
+pct,
+pctText: pct + '%',
+fillW: pct + '%',
+meterMsg,
+kindVal: s.kind,
+qtyVal: s.qty,
+consent: s.consent,
+sendCls: can ? '' : 'off',
+sendAria: !can,
+mailtoHref: can ? 'mailto:greenoorscitech@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines) : '#quote-form',
+whatsappHref: 'https://wa.me/916382647839?text=' + encodeURIComponent(wa),
+helpMsg: can ? 'This opens your email app with the details filled in.' : 'Add your name, phone number and tick the consent box to send.',
+pickEv: () => this.choose(kinds.ev),
+pickEbike: () => this.choose(kinds.ebike),
+pickSolar: () => this.choose(kinds.solar),
+pickGadget: () => this.choose(kinds.gadget),
+pickIndustrial: () => this.choose(kinds.industrial),
+pickOther: () => this.choose(kinds.other),
+onName: (e) => this.setState({ name: e.target.value }),
+onPhone: (e) => this.setState({ phone: e.target.value }),
+onCity: (e) => this.setState({ city: e.target.value }),
+onKind: (e) => this.setState({ kind: e.target.value }),
+onQty: (e) => this.setState({ qty: e.target.value }),
+onMsg: (e) => this.setState({ msg: e.target.value }),
+onConsent: (e) => this.setState({ consent: e.target.checked }),
+onTilt: (e) => {
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const el = e.currentTarget;
+const r = el.getBoundingClientRect();
+const x = (e.clientX - r.left) / r.width;
+const y = (e.clientY - r.top) / r.height;
+el.style.setProperty('--mx', (x * 100) + '%');
+el.style.setProperty('--my', (y * 100) + '%');
+el.style.setProperty('--rx', ((0.5 - y) * 6) + 'deg');
+el.style.setProperty('--ry', ((x - 0.5) * 8) + 'deg');
+},
+onTiltEnd: (e) => {
+const el = e.currentTarget;
+el.style.setProperty('--rx', '0deg');
+el.style.setProperty('--ry', '0deg');
+}
+};
+}
+}
+</script>
+</body>
+</html>
